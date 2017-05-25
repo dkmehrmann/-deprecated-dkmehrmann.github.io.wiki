@@ -1,4 +1,4 @@
-I really like nhlscrapr for R, and it looks like there is a package for python called [nhlscrapi](http://pythonhosted.org/nhlscrapi/). Unfortunately, the PyPi version doesn't work with Python 3 (although the example is written in Python 3...strange). While working through their example I get the following error:
+I really like nhlscrapr for R, and it looks like there is a package for python called [nhlscrapi](http://pythonhosted.org/nhlscrapi/). Unfortunately, the PyPi version doesn't work with Python 3. While working through their example I get the following error:
 
 ```
 AttributeError: 'dict' object has no attribute 'iteritems'
@@ -49,4 +49,14 @@ Anyway, after changing `iteritems` to `items`, I can now go back into my Jupyter
 AttributeError: 'dict' object has no attribute 'iteritems'
 ```
 
-Whatever method is throwing the error is still throwing the same error, but the traceback points to a line that clearly doesn't use the `iteritems` method. Even if I re-import the module I still get the same problem. It's only after I restarted the iPython kernel that my changes actually took effect in the code.
+Whatever method is throwing the error is still throwing the same error, but the traceback points to a line that clearly doesn't use the `iteritems` method. Even if I re-import the module I still get the same problem. It's only after I restarted the iPython kernel that my changes actually took effect in the code. After replacing some other instances of iteritems with items, I've got the example running.
+
+At this point, I've gotten this running with Python 3. But if I want to actually send a pull request, I need to make sure it still runs with Python 2. To do this, I'm going to create a second environment, nhl-dev2.
+
+```
+conda create --name dev27 python=2.7 jupyter
+source activate dev27
+pip install -e ~/gitrepos/nhlscrapi
+```
+
+But now I notice the Python 3 output is different....
