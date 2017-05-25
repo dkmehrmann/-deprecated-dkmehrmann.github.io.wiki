@@ -34,4 +34,19 @@ AttributeError             Traceback (most recent call last)
 
 AttributeError: 'dict' object has no attribute 'iteritems'
 ```
-So I've reproduced the error, and successfully attached my Jupyter session to my editable pip install (notice the filepaths point to my `gitrepos` directory).
+So I've reproduced the error, and successfully attached my Jupyter session to my editable pip install (notice the filepaths point to my `gitrepos` directory). I've got the PyCharm IDE fired up and I'm ready to start porting this to Python 3, but lets take a moment to appreciate how nice Python tracebacks are. This is telling me the exact line in the exact file (and the full filepath!) that's causing the error. That's pretty awesome.
+
+Anyway, after changing `iteritems` to `items`, I can now go back into my Jupyter session and try again but I've found an interesting behavior:
+
+```
+/home/andrew/gitrepos/nhlscrapi/nhlscrapi/games/playbyplay.py in __process(self, play, d, meth)
+    103 
+    104     def __process(self, play, d, meth):
+--> 105         for name, m in d.items():
+    106             getattr(m, meth)(play)
+    107 
+
+AttributeError: 'dict' object has no attribute 'iteritems'
+```
+
+Whatever method is throwing the error is still throwing the same error, but the traceback points to a line that clearly doesn't use the `iteritems` method. Even if I re-import the module I still get the same problem. It's only after I restarted the iPython kernel that my changes actually took effect in the code.
