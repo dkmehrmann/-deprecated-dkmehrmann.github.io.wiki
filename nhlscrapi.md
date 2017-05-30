@@ -59,4 +59,4 @@ source activate dev27
 pip install -e ~/gitrepos/nhlscrapi
 ```
 
-But now I notice the Python 3 output is different....
+But now I notice the Python 3 output is different because of the way dictionaries are iterated in Python 2 vs. 3.
