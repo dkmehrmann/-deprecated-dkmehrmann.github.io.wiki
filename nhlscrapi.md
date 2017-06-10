@@ -65,6 +65,100 @@ source activate dev27
 pip install -e ~/gitrepos/nhlscrapi
 ```
 
-But when I run my test script I notice the Python 3 output is different than the Python 2 output although no error is thrown (the worst kind of error!). After scratching my head for a few minutes and reading through the code, I find what I suspect the problem to be. Although the `iteritems` method was used to iterate through dictionaries in one spot in the code, the `items` method is used in far more places. Before moving on to fixing the "problem," lets take a moment to unpack why this is causing strange behavior.
+But when I run my test script I notice the Python 3 output is different than the Python 2 output although no error is thrown (the worst kind of error!). 
 
-...
+**What the output should be:**
+
+```
+Final         : {'OTT': 3, 'PIT': 2}
+Shootout      : {'OTT': 2, 'PIT': 0}
+Shots         : {'OTT': 33, 'PIT': 28}
+EV Shot Atts  : {'OTT': 39, 'PIT': 36}
+Corsi         : {'PIT': 0.48, 'OTT': 0.52}
+FW Shot Atts  : {'OTT': 29, 'PIT': 30}
+Fenwick       : {'PIT': 0.5084745762711864, 'OTT': 0.4915254237288136}
+
+Refs          : {12: 'Justin St. Pierre', 20: 'Tim Peel'}
+Linesman      : {82: 'Ryan Galloway', 76: 'Michel Cormier'}
+Coaches
+  Home        : DAN BYLSMA
+  Away        : PAUL MACLEAN
+```
+
+**What I got:**
+
+```
+Final         : {'PITTSBURGH PENGUINS': 0, 'OTTAWA SENATORS': 1, "b'PIT": 2, "b'OTT": 2}
+Shootout      : {'PITTSBURGH PENGUINS': 0, 'OTTAWA SENATORS': 0, "b'OTT": 2}
+Shots         : {'PITTSBURGH PENGUINS': 0, 'OTTAWA SENATORS': 0, "b'OTT": 33, "b'PIT": 28}
+EV Shot Atts  : {'PITTSBURGH PENGUINS': 0, 'OTTAWA SENATORS': 0, "b'OTT": 39, "b'PIT": 36}
+Corsi         : {'PITTSBURGH PENGUINS': 0.0, 'OTTAWA SENATORS': 0.0, "b'OTT": 0.52, "b'PIT": 0.48}
+FW Shot Atts  : {'PITTSBURGH PENGUINS': 0, 'OTTAWA SENATORS': 0, "b'OTT": 29, "b'PIT": 30}
+Fenwick       : {'PITTSBURGH PENGUINS': 0.0, 'OTTAWA SENATORS': 0.0, "b'OTT": 0.4915254237288136, "b'PIT": 0.5084745762711864}
+
+Refs          : {20: 'Tim Peel', 12: 'Justin St. Pierre'}
+Linesman      : {82: 'Ryan Galloway', 76: 'Michel Cormier'}
+Coaches
+  Home        : DAN BYLSMA
+  Away        : PAUL MACLEAN
+```
+
+After scratching my head for a few minutes and reading through the code, I find what I suspect the problem to be. Although the `iteritems` method was used to iterate through dictionaries in one spot in the code, the `items` method is used in far more places. Before moving on to fixing the "problem," lets take a moment to unpack why this is causing strange behavior.
+
+Python 2:
+
+```
+(nhl-dev2) andrew@andrew-ThinkPad-Edge-E530:~/work/notebooks$ ipython
+Python 2.7.13 |Continuum Analytics, Inc.| (default, Dec 20 2016, 23:09:15) 
+Type "copyright", "credits" or "license" for more information.
+IPython 5.3.0 -- An enhanced Interactive Python.
+
+In [1]: d = {'this':1, 'is':2, 'a':3, 'dict':100}
+
+In [2]: j = d.items()
+
+In [3]: print(j)
+[('this', 1), ('a', 3), ('is', 2), ('dict', 100)]
+
+In [4]: d['another_item'] = 'fleventy_five'
+
+In [5]: print(j)
+[('this', 1), ('a', 3), ('is', 2), ('dict', 100)]
+```
+
+Python 3:
+
+```
+(nhl-dev) andrew@andrew-ThinkPad-Edge-E530:~/work/notebooks$ ipython
+Python 3.6.1 |Continuum Analytics, Inc.| (default, May 11 2017, 13:09:58) 
+Type 'copyright', 'credits' or 'license' for more information
+IPython 6.0.0 -- An enhanced Interactive Python. Type '?' for help.
+
+In [1]: d = {'this':1, 'is':2, 'a':3, 'dict':100}
+
+In [2]: j = d.items()
+
+In [3]: print(j)
+dict_items([('this', 1), ('is', 2), ('a', 3), ('dict', 100)])
+
+In [4]: d['another_item'] = 'fleventy_five'
+
+In [5]: print(j)
+dict_items([('this', 1), ('is', 2), ('a', 3), ('dict', 100), ('another_item', 'fleventy_five')])
+```
+
+It turns out that in Python 2, the `items()` method returns a list of tuples of the dictionary items, while in Python 3 it returns a *view* of the dictionary items, meaning if you change the underlying dictionary you change the view, even if you don't explicitly update it. We want to make these calls to `items()` consistent across Python 2 and 3 and behave the same as they did in Python 2, which the package was written for. In other words, we want to ensure each time `items()` is used, a list of tuples is returned whether it is called by Python 2 or 3. According to [this source](http://python-future.org/compatible_idioms.html#dictionaries), one way is to use the `listitems` function from the `future.utils` module. But this would require us to import that module and possible create a dependency issue, so why not just call the `list` function on the views? So I replaced 
+
+```
+return ABB.keys()[ABB.values().index(ns)] #Reverse lookup, by value.
+```
+
+with
+
+```
+return list(ABB.keys())[list(ABB.values()).index(ns)] #Reverse lookup, by value.
+```
+
+After applying this fix there is still one more issue. 
+
+
