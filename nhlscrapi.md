@@ -159,6 +159,56 @@ with
 return list(ABB.keys())[list(ABB.values()).index(ns)] #Reverse lookup, by value.
 ```
 
-After applying this fix there is still one more issue. 
+Now, progress:
 
+**What I got:**
+
+```
+Final         : {'PIT': 0, 'OTT': 1, "b'PIT": 2, "b'OTT": 2}
+Shootout      : {'PIT': 0, 'OTT': 0, "b'OTT": 2}
+Shots         : {'PIT': 0, 'OTT': 0, "b'OTT": 33, "b'PIT": 28}
+EV Shot Atts  : {'PIT': 0, 'OTT': 0, "b'OTT": 39, "b'PIT": 36}
+Corsi         : {'PIT': 0.0, 'OTT': 0.0, "b'OTT": 0.52, "b'PIT": 0.48}
+FW Shot Atts  : {'PIT': 0, 'OTT': 0, "b'OTT": 29, "b'PIT": 30}
+Fenwick       : {'PIT': 0.0, 'OTT': 0.0, "b'OTT": 0.4915254237288136, "b'PIT": 0.5084745762711864}
+
+Refs          : {20: 'Tim Peel', 12: 'Justin St. Pierre'}
+Linesman      : {82: 'Ryan Galloway', 76: 'Michel Cormier'}
+Coaches
+  Home        : DAN BYLSMA
+  Away        : PAUL MACLEAN
+```
+
+There appears to be some weird encoding issue that I don't have the slightest clue how to begin to track down. I think I got lucky with catching the dictionary iteration issue, and I'm starting to lose motivation to read through the entire code base to understand the nuances of how these dictionaries are constructed. Before admitting defeat, I notice the following line:
+
+```
+team = self._get_team(play)
+```
+
+The grammar here is awesome; the `_get_team` method probably gets the name of the team associated with `play`. So as an ugly fix, I add the following line:
+
+```
+team = re.sub("^b'", '', team)
+```
+
+I know I've just added `re` as a dependency, but I don't care. It's almost Noon on an 80 degree, sunny Saturday and I'll be damned if I spend all day at my kitchen table reading code. I run my test script, and I can't help but mumble "you're kidding."
+
+**What I got:**
+
+```
+Final         : {'PIT': 2, 'OTT': 3}
+Shootout      : {'PIT': 0, 'OTT': 2}
+Shots         : {'PIT': 28, 'OTT': 33}
+EV Shot Atts  : {'PIT': 36, 'OTT': 39}
+Corsi         : {'PIT': 0.48, 'OTT': 0.52}
+FW Shot Atts  : {'PIT': 30, 'OTT': 29}
+Fenwick       : {'PIT': 0.5084745762711864, 'OTT': 0.4915254237288136}
+
+Refs          : {20: 'Tim Peel', 12: 'Justin St. Pierre'}
+Linesman      : {82: 'Ryan Galloway', 76: 'Michel Cormier'}
+Coaches
+  Home        : DAN BYLSMA
+  Away        : PAUL MACLEAN
+```
+I check again using my Python 2 environment, and no issues. I still need to run a couple more tests before submitting a pull request, but it appears I've sloppily achieved what I set out to do. I ported thousands of lines of somebody else's code to Python 3 with a few minor changes.
 
