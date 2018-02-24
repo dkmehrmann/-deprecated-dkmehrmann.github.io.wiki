@@ -51,3 +51,27 @@ Andrews-MacBook-Pro:~ andrew$
 ```
 
 If you get a message about the Docker daemon not running, the actual app has to be open/running in order for the daemon to be up.
+
+# Docker Cheat Sheet
+
+```
+## List Docker CLI commands
+docker
+docker container --help
+
+## Display Docker version and info
+docker --version
+docker version
+docker info
+
+## Excecute Docker image
+docker run hello-world
+
+## List Docker images
+docker image ls
+
+## List Docker containers (running, all, all in quiet mode)
+docker container ls
+docker container ls --all
+docker container ls -a -q
+```
