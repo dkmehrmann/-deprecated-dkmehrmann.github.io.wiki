@@ -64,6 +64,8 @@ You can use one of several pre-made containers. I found one [here](https://www.d
 
 `docker run -d -p 8888:8888 -v /home/andrew/work/notebooks:/home/ds/notebooks dataquestio/python3-starter`
 
+[View the Dockerfile](https://github.com/dataquestio/ds-containers/blob/master/python3/Dockerfile)
+
 A major downside of using Docker is that when you install a package within the container, it won't be persisted to the container after its shut down. This is a hassle for those who often install packages while working inside a container. Provide workaround? Is this even true?
 
 ### Optional: make a container by writing a Dockerfile
