@@ -25,3 +25,5 @@ Contacts?
 ```
 cp -r  ~/Library/Application\ Support/MobileSync/Backup/44df4b8f8399beb6b4e374c33b0ff75e603c06c9/31/31bb7ba8914766d4ba40d6dfb6113c8b614be442 ~/work/notebooks/contacts.db
 ```
+
+iPython tip of the day: Shift+Tab shows function signature!!!!!!!!
