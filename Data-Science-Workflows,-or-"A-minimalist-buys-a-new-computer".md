@@ -62,7 +62,7 @@ You can use one of several pre-made containers. I found one [here](https://www.d
 * The -d flag runs the container in detached mode, as a background process.
 * The -v flag lets us specify which directory on the local machine to store our notebooks in.
 
-`docker run -d -p 8888:8888 -v /home/andrew/work/notebooks:/home/ds/notebooks dataquestio/python3-starter`
+`docker run -d -p 8888:8888 -v /Users/andrew/work/notebooks:/home/ds/notebooks dataquestio/python3-starter`
 
 [View the Dockerfile](https://github.com/dataquestio/ds-containers/blob/master/python3/Dockerfile)
 
