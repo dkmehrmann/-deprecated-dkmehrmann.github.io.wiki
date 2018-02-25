@@ -50,7 +50,9 @@ For more examples and ideas, visit:
 Andrews-MacBook-Pro:~ andrew$ 
 ```
 
-If you get a message about the Docker daemon not running, the actual app has to be open/running in order for the daemon to be up.
+If you get a message about the Docker daemon not running, the actual app has to be open/running in order for the daemon to be up. You can also tell (on a Mac) if the daemon is running by the presence of the following icon:
+
+**insert screenshot of icon**
 
 # Docker Cheat Sheet
 
