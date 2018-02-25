@@ -54,6 +54,22 @@ If you get a message about the Docker daemon not running, the actual app has to 
 
 **insert screenshot of icon**
 
+### Spin up a container for Data Science
+
+You can use one of several pre-made containers. I found one [here](https://www.dataquest.io/blog/docker-data-science/) from the folks at dataquest.
+
+* The -p flag sets the ports so that we can access the Jupyter notebook server from our machine.
+* The -d flag runs the container in detached mode, as a background process.
+* The -v flag lets us specify which directory on the local machine to store our notebooks in.
+
+`docker run -d -p 8888:8888 -v /home/andrew/work/notebooks:/home/ds/notebooks dataquestio/python3-starter`
+
+A major downside of using Docker is that when you install a package within the container, it won't be persisted to the container after its shut down. This is a hassle for those who often install packages while working inside a container. Provide workaround? Is this even true?
+
+### Optional: make a container by writing a Dockerfile
+
+
+
 # Docker Cheat Sheet
 
 ```
