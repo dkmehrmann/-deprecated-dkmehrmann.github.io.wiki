@@ -1,5 +1,6 @@
 * Make unencrypted itunes backup
 
+Messages:
 ```
 Andrews-MacBook-Pro:~ andrew$ sqlite3 ~/Library/Application\ Support/MobileSync/Backup/44df4b8f8399beb6b4e374c33b0ff75e603c06c9/3d/3d0d7e5fb2ce288813306e4d4636395e047a3d28 
 SQLite version 3.19.3 2017-06-27 16:48:08
@@ -19,3 +20,6 @@ Lets copy somewhere docker can see it
 ```
 Andrews-MacBook-Pro:~ andrew$ cp -r  ~/Library/Application\ Support/MobileSync/Backup/44df4b8f8399beb6b4e374c33b0ff75e603c06c9/3d/3d0d7e5fb2ce288813306e4d4636395e047a3d28 ~/work/notebooks/chat.db
 ```
+
+Contacts?
+`~/Library/Application\ Support/MobileSync/Backup/44df4b8f8399beb6b4e374c33b0ff75e603c06c9/31/31bb7ba8914766d4ba40d6dfb6113c8b614be442` 
