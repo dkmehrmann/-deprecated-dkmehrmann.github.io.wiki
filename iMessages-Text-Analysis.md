@@ -13,3 +13,9 @@ chat_message_join          sync_deleted_attachments
 deleted_messages           sync_deleted_chats       
 handle                     sync_deleted_messages    
 ```
+
+Lets copy somewhere docker can see it
+
+```
+Andrews-MacBook-Pro:~ andrew$ cp -r  ~/Library/Application\ Support/MobileSync/Backup/44df4b8f8399beb6b4e374c33b0ff75e603c06c9/3d/3d0d7e5fb2ce288813306e4d4636395e047a3d28 ~/work/notebooks/chat.db
+```
