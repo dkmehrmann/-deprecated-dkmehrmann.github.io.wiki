@@ -75,3 +75,7 @@ docker container ls
 docker container ls --all
 docker container ls -a -q
 ```
+
+# Resources
+
+* [This Tutorial. Good, and thorough](https://docs.docker.com/get-started/)
